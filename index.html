@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Багетная мастерская "Вернисаж</title>
+    <style>
+        /* ===== ОБЩИЕ НАСТРОЙКИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #1e1e1e;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            padding: 20px 0;
+            border-bottom: 2px solid #e0d9cf;
+            background: #faf8f5;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #2c2c2c;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #a67c4e;
+        }
+
+        .header-phone {
+            font-size: 20px;
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+
+        .header-phone a {
+            color: #2c2c2c;
+            text-decoration: none;
+            border-bottom: 2px solid #a67c4e;
+            padding-bottom: 2px;
+        }
+
+        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        .hero {
+            padding: 60px 0 50px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            font-weight: 300;
+            color: #1e1e1e;
+        }
+
+        .hero h2 strong {
+            font-weight: 500;
+            color: #a67c4e;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #4a4a4a;
+            margin: 20px 0 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #a67c4e;
+            color: #fff;
+            padding: 14px 40px;
+            font-size: 18px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #8b653c;
+            transform: scale(1.02);
+        }
+
+        /* ===== ГАЛЕРЕЯ ===== */
+        .gallery {
+            padding: 50px 0;
+            background: #faf8f5;
+        }
+
+        .gallery h3 {
+            font-size: 32px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e1e1e;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            padding-bottom: 10px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item p {
+            padding: 10px 0 5px;
+            font-size: 15px;
+            color: #2c2c2c;
+        }
+
+        /* ===== УСЛУГИ ===== */
+        .services {
+            padding: 50px 0;
+        }
+
+        .services h3 {
+            font-size: 32px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px 40px;
+            font-size: 18px;
+            color: #2c2c2c;
+        }
+
+        .services-list span {
+            background: #f1ede7;
+            padding: 6px 24px;
+            border-radius: 20px;
+        }
+
+        /* ===== КОНТАКТЫ + КАРТА ===== */
+        .contacts {
+            padding: 50px 0;
+            background: #faf8f5;
+        }
+
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .contacts-info {
+            flex: 1 1 300px;
+        }
+
+        .contacts-info h3 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .contacts-info p {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .contacts-info a {
+            color: #2c2c2c;
+            text-decoration: none;
+            border-bottom: 2px solid #a67c4e;
+        }
+
+        .map {
+            flex: 1 1 350px;
+            min-height: 250px;
+            background: #e0d9cf;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 250px;
+            border: 0;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            padding: 20px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            border-top: 1px solid #e0d9cf;
+            background: #ffffff;
+        }
+
+        /* ===== АДАПТАЦИЯ ===== */
+        @media (max-width: 700px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>Вернисаж <span>| багет</span></h1>
+            </div>
+            <div class="header-phone">
+                <a href="tel:+79128159696">+7 (912) 815 9696</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container">
+            <h2>Рамки для картин, зеркал и фотографий <strong>под заказ</strong></h2>
+            <p>Более 50 видов профиля. Индивидуальный подход.</p>
+            <a href="#gallery" class="btn">Посмотреть примеры</a>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h3>Примеры наших работ</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200/E0D9CF/A67C4E?text=Золотой+багет" alt="Золотой багет">
+                    <p>Золотой багет 60x80</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200/D6C9B4/A67C4E?text=Деревянный+багет" alt="Деревянный багет">
+                    <p>Деревянный багет 40x50</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200/C5B5A0/A67C4E?text=Белый+багет" alt="Белый багет">
+                    <p>Белый багет для фото</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200/B8A48C/A67C4E?text=Черный+багет" alt="Черный багет">
+                    <p>Черный багет 90x90</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services">
+        <div class="container">
+            <h3>Что мы делаем</h3>
+            <div class="services-list">
+                <span>Багет для картин</span>
+                <span>Багет для зеркал</span>
+                <span>Багет для вышивки</span>
+                <span>Багет для фотографий</span>
+                <span>Рамки нестандартных размеров</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ + КАРТА -->
+    <section class="contacts">
+        <div class="container">
+            <div class="contacts-wrapper">
+                <div class="contacts-info">
+                    <h3>Контакты</h3>
+                    <p>Телефон: <a href="tel:+79128159696">+7 (912) 815 9696</a></p>
+                    <p>Адрес: г. Сургут, ул. Набережный проспект 5, стр. 3</p>
+                    <p>Работаем: пн-вс с 10:00 до 17:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Вернисаж | Багетная мастерская</p>
+        </div>
+    </footer>
+
+</body>
+</html>
